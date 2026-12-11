@@ -27,7 +27,7 @@ private val topics=listOf(
  Topic("Météorites et météores","Petits corps","Différence entre météoroïde, météore et météorite."),
  Topic("Comètes et astéroïdes","Petits corps","Petits corps du système solaire, composition et trajectoires."),
  Topic("Télescopes","Observation","Instruments optiques et radio pour observer l'Univers."),
- Topic("Mars et ses missions","Exploration","Robots, orbiteurs et recherches sur la planète Mars.")
+ Topic("Mars et ses missions","Astronautique","Robots, orbiteurs et recherches sur la planète Mars.")
 )
 class MainActivity:ComponentActivity(){override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);setContent{AstronomyHome()}}}
 @OptIn(ExperimentalMaterial3Api::class)
