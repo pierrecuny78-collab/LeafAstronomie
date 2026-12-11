@@ -21,7 +21,13 @@ private val topics=listOf(
  Topic("Cosmologie","Univers","Expansion de l'Univers, Big Bang et grandes structures."),
  Topic("Constellations","Observation","Repérage des constellations et étoiles principales."),
  Topic("Exploration spatiale","Astronautique","Sondes, télescopes, satellites et missions spatiales."),
- Topic("Exoplanètes","Planètes","Détection et diversité des planètes hors du système solaire.")
+ Topic("Exoplanètes","Planètes","Détection et diversité des planètes hors du système solaire."),
+ Topic("Trous noirs","Astrophysique","Objets compacts dont la gravité empêche la lumière de s'échapper au-delà de l'horizon."),
+ Topic("Nébuleuses","Astrophysique","Nuages de gaz et de poussières où naissent ou évoluent les étoiles."),
+ Topic("Météorites et météores","Petits corps","Différence entre météoroïde, météore et météorite."),
+ Topic("Comètes et astéroïdes","Petits corps","Petits corps du système solaire, composition et trajectoires."),
+ Topic("Télescopes","Observation","Instruments optiques et radio pour observer l'Univers."),
+ Topic("Mars et ses missions","Exploration","Robots, orbiteurs et recherches sur la planète Mars.")
 )
 class MainActivity:ComponentActivity(){override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);setContent{AstronomyHome()}}}
 @OptIn(ExperimentalMaterial3Api::class)
@@ -31,7 +37,7 @@ class MainActivity:ComponentActivity(){override fun onCreate(savedInstanceState:
  var query by remember{mutableStateOf("")};var section by remember{mutableStateOf("Tout")};var selected by remember{mutableStateOf<Topic?>(null)};var tab by remember{mutableStateOf("Explorer")}
  var favorites by remember{mutableStateOf(prefs.getStringSet("favorites", emptySet())?.toSet()?: emptySet())}
  var answer by remember{mutableStateOf("")}
- val sections=listOf("Tout","Planètes","Étoiles","Observation","Univers","Astronautique")
+ val sections=listOf("Tout","Planètes","Étoiles","Observation","Univers","Astronautique","Astrophysique","Petits corps")
  val filtered=topics.filter{(section=="Tout"||it.section==section)&&(it.title.contains(query,true)||it.description.contains(query,true))}
  MaterialTheme(colorScheme=lightColorScheme(primary=Color(0xFF285A49),secondary=Color(0xFFB58A58))){
  Scaffold(topBar={TopAppBar(title={Column { Text("LeafAstronomie"); Text("Explorer l'Univers", style=MaterialTheme.typography.labelSmall) }})}){padding->
@@ -41,7 +47,7 @@ class MainActivity:ComponentActivity(){override fun onCreate(savedInstanceState:
  if(tab=="Quiz"){item{Text("Quiz d'astronomie",style=MaterialTheme.typography.titleLarge);Text("Quelle étoile se trouve au centre du système solaire ?");listOf("Sirius","Le Soleil","Véga").forEach{choice->Row{RadioButton(selected=answer==choice,onClick={answer=choice});Text(choice,Modifier.padding(top=12.dp))}};Text(if(answer=="Le Soleil")"Bonne réponse ! Le Soleil est notre étoile." else if(answer.isNotEmpty())"Ce n'est pas la bonne réponse. Réessaie." else "Choisis une réponse.")}}
  else{
  item{OutlinedTextField(query,{query=it},Modifier.fillMaxWidth(),label={Text("Rechercher une notion")},singleLine=true)}
- item{Row(horizontalArrangement=Arrangement.spacedBy(6.dp)){sections.forEach{s->FilterChip(selected=section==s,onClick={section=s},label={Text(s)})}}}
+ item{androidx.compose.foundation.lazy.LazyRow(horizontalArrangement=Arrangement.spacedBy(6.dp)){items(sections){s->FilterChip(selected=section==s,onClick={section=s},label={Text(s)})}}}
  val shown=if(tab=="Favoris")filtered.filter{favorites.contains(it.title)}else filtered
  items(shown){topic->ElevatedCard(onClick={selected=topic},modifier=Modifier.fillMaxWidth()){Row(Modifier.padding(14.dp)){Column(Modifier.weight(1f)){Text(topic.title,style=MaterialTheme.typography.titleMedium);Text(topic.section,style=MaterialTheme.typography.labelMedium);Text(topic.description,style=MaterialTheme.typography.bodySmall)};TextButton(onClick={val next=if(favorites.contains(topic.title))favorites-topic.title else favorites+topic.title;favorites=next;prefs.edit().putStringSet("favorites",next).apply()}){Text(if(favorites.contains(topic.title))"★" else "☆")}}}}
  if(shown.isEmpty())item{Text("Aucun résultat dans cette sélection.")}
