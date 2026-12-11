@@ -34,7 +34,7 @@ class MainActivity:ComponentActivity(){override fun onCreate(savedInstanceState:
  val sections=listOf("Tout","Planètes","Étoiles","Observation","Univers","Astronautique")
  val filtered=topics.filter{(section=="Tout"||it.section==section)&&(it.title.contains(query,true)||it.description.contains(query,true))}
  MaterialTheme(colorScheme=lightColorScheme(primary=Color(0xFF285A49),secondary=Color(0xFFB58A58))){
- Scaffold(topBar={TopAppBar(title={Text("LeafAstronomie")},subtitle={Text("Explorer l'Univers")})}){padding->
+ Scaffold(topBar={TopAppBar(title={Column { Text("LeafAstronomie"); Text("Explorer l'Univers", style=MaterialTheme.typography.labelSmall) }})}){padding->
  LazyColumn(Modifier.fillMaxSize().padding(padding).padding(16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
  item{Text("L'Univers à portée de main",style=MaterialTheme.typography.headlineSmall);Text("Découvre le système solaire, les étoiles, les galaxies et les grandes missions spatiales.")}
  item{Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){listOf("Explorer","Favoris","Quiz").forEach{FilterChip(selected=tab==it,onClick={tab=it},label={Text(it)})}}}
